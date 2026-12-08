@@ -1,11 +1,11 @@
-<!-- Creator     : groff version 1.21 -->
-<!-- CreationDate: Wed Mar 22 17:55:22 2017 -->
+<!-- Creator     : groff version 1.24.1 -->
+<!-- CreationDate: Mon Dec  7 19:42:18 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
 <meta name="generator" content="groff -Thtml, see www.gnu.org">
-<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="Content-Style" content="text/css">
 <style type="text/css">
        p       { margin-top: 0; margin-bottom: 0; vertical-align: top }
@@ -36,8 +36,8 @@
 
 
 
-<p style="margin-left:11%; margin-top: 1em">conserver.passwd
-&minus; user access information for <b>conserver</b>(8)</p>
+<p style="margin-left:6%; margin-top: 1em">conserver.passwd
+- user access information for <b>conserver</b>(8)</p>
 
 <h2>SYNOPSIS
 <a name="SYNOPSIS"></a>
@@ -45,22 +45,46 @@
 
 
 
-<p style="margin-left:11%; margin-top: 1em"><i>username</i><b>:</b><i>password</i></p>
+<p style="margin-left:6%; margin-top: 1em"><i>username</i><b>:</b><i>password</i></p>
 
 <h2>DESCRIPTION
 <a name="DESCRIPTION"></a>
 </h2>
 
 
-<p style="margin-left:11%; margin-top: 1em">The
+<p style="margin-left:6%; margin-top: 1em">The
 <b>conserver.passwd</b> file is the user authentication and
 authorization file for <b>conserver</b>(8). Upon each
 incoming client connection, <b>conserver</b> opens and reads
 the <b>conserver.passwd</b> file, so edits to the file take
 effect immediately. It reads only until the first
-<i>username</i> match.</p>
+<i>username</i> match. A user with no matching line is
+refused.</p>
 
-<p style="margin-left:11%; margin-top: 1em">Blank lines and
+<p style="margin-left:6%; margin-top: 1em">If the file
+can&rsquo;t be opened (it doesn&rsquo;t exist, or
+<b>conserver</b> can&rsquo;t read it), every user is checked
+against the system <b>passwd</b> (or <b>shadow</b>)
+database, or PAM, as if the file held the single line
+&lsquo;&lsquo;<b>*any*:*passwd*</b>&rsquo;&rsquo;. So any
+user with a login on the conserver host can connect with
+their login password. Create the file, even an empty one, to
+prevent that.</p>
+
+<p style="margin-left:6%; margin-top: 1em">Clients
+connecting from <b>trusted</b> hosts (see
+<b>conserver.cf</b>(5)) are not asked for a password, and
+this file isn&rsquo;t consulted.</p>
+
+<p style="margin-left:6%; margin-top: 1em">When built with
+<b>--with-uds</b> and <b>--with-trust-uds-cred</b>, the
+client&rsquo;s credentials on the Unix domain socket are
+checked first: a client running as root may log in as any
+user, and a client whose uid is that of the requested user
+logs in, in both cases without a password and without this
+file being consulted.</p>
+
+<p style="margin-left:6%; margin-top: 1em">Blank lines and
 comment lines (those beginning with a
 &lsquo;&lsquo;#&rsquo;&rsquo; and optional leading
 whitespace) are ignored. Non-ignored lines beginning with
@@ -68,24 +92,24 @@ whitespace are considered continuations of the previous
 line. This allows you to span one logical line over many
 physical lines and insert comments wherever appropriate.</p>
 
-<p style="margin-left:11%; margin-top: 1em">Each logical
+<p style="margin-left:6%; margin-top: 1em">Each logical
 line consists of two colon-separated fields. Leading and
 trailing white space in each field is ignored. <i><br>
 username</i></p>
 
-<p style="margin-left:22%;">the login name of the
+<p style="margin-left:15%;">the login name of the
 authorized user, or the string
 &lsquo;&lsquo;<b>*any*</b>&rsquo;&rsquo; to match any user.
 This is compared against the name sent by the <b>console</b>
 client, based either on the user&rsquo;s identity or on the
-<b>&minus;l option.</b> Since <b>conserver</b> only uses the
-first <i>username</i> match, a
+<b>-l option.</b> Since <b>conserver</b> only uses the first
+<i>username</i> match, a
 &lsquo;&lsquo;<b>*any*</b>&rsquo;&rsquo; entry will apply to
 any user without an entry earlier in the file.</p>
 
-<p style="margin-left:11%;"><i>password</i></p>
+<p style="margin-left:6%;"><i>password</i></p>
 
-<p style="margin-left:22%;">the encrypted password, or the
+<p style="margin-left:15%;">the encrypted password, or the
 string &lsquo;&lsquo;<b>*passwd*</b>&rsquo;&rsquo; to
 indicate that <b>conserver</b> should look up the
 user&rsquo;s password in the system <b>passwd</b> (or
@@ -104,55 +128,56 @@ user.</p>
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
 <tr valign="top" align="left">
-<td width="11%"></td>
-<td width="27%">
+<td width="6%"></td>
+<td width="23%">
 
 
 <p style="margin-top: 1em"><b>mary:r71mXjfALB5Ak</b></p></td>
-<td width="10%"></td>
-<td width="52%">
+<td width="7%"></td>
+<td width="64%">
 
 
 <p style="margin-top: 1em">Mary uses the password specified
 above; it does not matter whether she has a login on the
 conserver host.</p></td></tr>
 <tr valign="top" align="left">
-<td width="11%"></td>
-<td width="27%">
+<td width="6%"></td>
+<td width="23%">
 
 
-<p><b>fred:*passwd*</b></p></td>
-<td width="10%"></td>
-<td width="52%">
+<p style="margin-top: 1em"><b>fred:*passwd*</b></p></td>
+<td width="7%"></td>
+<td width="64%">
 
 
-<p>Fred may connect only with his regular login password on
-the conserver host.</p></td></tr>
+<p style="margin-top: 1em">Fred may connect only with his
+regular login password on the conserver host.</p></td></tr>
 <tr valign="top" align="left">
-<td width="11%"></td>
-<td width="27%">
+<td width="6%"></td>
+<td width="23%">
 
 
-<p><b>bozo:*</b></p></td>
-<td width="10%"></td>
-<td width="52%">
+<p style="margin-top: 1em"><b>bozo:*</b></p></td>
+<td width="7%"></td>
+<td width="64%">
 
 
-<p>Bozo is only allowed to access a console if his password
-isn&rsquo;t used (since it&rsquo;s invalid) which means he
-needs to come from a <b>trusted</b> host.</p></td></tr>
+<p style="margin-top: 1em">Bozo is only allowed to access a
+console if his password isn&rsquo;t used (since it&rsquo;s
+invalid) which means he needs to come from a <b>trusted</b>
+host.</p> </td></tr>
 <tr valign="top" align="left">
-<td width="11%"></td>
-<td width="27%">
+<td width="6%"></td>
+<td width="23%">
 
 
-<p><b>*any*:*passwd*</b></p></td>
-<td width="10%"></td>
-<td width="52%">
+<p style="margin-top: 1em"><b>*any*:*passwd*</b></p></td>
+<td width="7%"></td>
+<td width="64%">
 
 
-<p>Anyone not listed above uses their regular login and
-password.</p> </td></tr>
+<p style="margin-top: 1em">Anyone not listed above uses
+their regular login and password.</p></td></tr>
 </table>
 
 <h2>SEE ALSO
@@ -161,7 +186,7 @@ password.</p> </td></tr>
 
 
 
-<p style="margin-left:11%; margin-top: 1em"><b>console</b>(1),
+<p style="margin-left:6%; margin-top: 1em"><b>console</b>(1),
 <b>conserver.cf</b>(5), <b>conserver</b>(8)</p>
 
 <h2>BUGS
@@ -169,7 +194,7 @@ password.</p> </td></tr>
 </h2>
 
 
-<p style="margin-left:11%; margin-top: 1em">There is
+<p style="margin-left:6%; margin-top: 1em">There is
 currently no way provided by the conserver package to
 generate the encrypted password strings besides copying them
 from the system <b>passwd</b> database or running
