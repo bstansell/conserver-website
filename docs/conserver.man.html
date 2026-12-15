@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.24.1 -->
-<!-- CreationDate: Mon Dec  7 19:42:18 2026 -->
+<!-- CreationDate: Mon Dec 14 17:54:46 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -48,7 +48,7 @@ console server daemon</p>
 
 
 <p style="margin-left:6%; margin-top: 1em"><b>conserver</b>
-[<b>-7dDEFhinoRSuvV</b>] [<b>-a</b> <i>type</i>] [<b>-m</b>
+[<b>-7dDEFhinoRSTuvV</b>] [<b>-a</b> <i>type</i>] [<b>-m</b>
 <i>max</i>] [<b>-M</b> <i>master</i>] [<b>-p</b>
 <i>port</i>] [<b>-b</b> <i>port</i>] [<b>-c</b> <i>cred</i>]
 [<b>-C</b> <i>config</i>] [<b>-P</b> <i>passwd</i>]
@@ -107,7 +107,9 @@ using <b>--with-uds</b>), authentication checks are done on
 the hardcoded address &lsquo;&lsquo;127.0.0.1&rsquo;&rsquo;.
 When also built with <b>--with-trust-uds-cred</b>, a client
 running as root, or as the user it logs in as, is accepted
-without a password (see <b>conserver.passwd</b>(5)).
+without a password (see <b>conserver.passwd</b>(5)). The
+permissions of the sockets can be set with the
+<b>socketmode</b> option in <b>conserver.cf</b>(5).
 Automatic client redirection is also disabled (as if the
 <b>-R</b> option was used) since the client cannot
 communicate with remote servers. The directory used to hold
@@ -640,22 +642,40 @@ have nothing.</p></td></tr>
 <td width="24%">
 
 
-<p style="margin-top: 1em"><b>-u</b></p></td>
+<p style="margin-top: 1em"><b>-T</b></p></td>
 <td width="3%"></td>
 <td width="67%">
 </td></tr>
 </table>
 
-<p style="margin-left:21%; margin-top: 1em">Send unloved
-console output to <b>conserver</b>&rsquo;s stdout (which, in
-daemon mode, is redirected to the logfile). This applies to
-all consoles to which no user is attached read-write (spies
-don&rsquo;t count), independent of whether logging of
-individual consoles is enabled via <b>conserver.cf</b>
-entries.</p>
+<p style="margin-left:21%; margin-top: 1em">Leave the
+&lsquo;&lsquo;[<i>time</i>] conserver (<i>pid</i>):
+&rsquo;&rsquo; prefix off the server&rsquo;s messages, for
+when they go to something that adds its own, like
+<b>systemd-journald</b>(8). The &lsquo;&lsquo;ERROR:
+&rsquo;&rsquo; and &lsquo;&lsquo;INFO: &rsquo;&rsquo; tags
+are still shown. Messages about options that come before
+<b>-T</b> on the command line keep the prefix. Console logs
+aren&rsquo;t affected.</p>
 
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="12%">
+
+
+<p style="margin-top: 1em"><b>-u</b></p></td>
+<td width="3%"></td>
+<td width="79%">
+
+
+<p style="margin-top: 1em">Send unloved console output to
+<b>conserver</b>&rsquo;s stdout (which, in daemon mode, is
+redirected to the logfile). This applies to all consoles to
+which no user is attached read-write (spies don&rsquo;t
+count), independent of whether logging of individual
+consoles is enabled via <b>conserver.cf</b> entries.</p></td></tr>
 <tr valign="top" align="left">
 <td width="6%"></td>
 <td width="12%">

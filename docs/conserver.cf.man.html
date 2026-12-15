@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.24.1 -->
-<!-- CreationDate: Mon Dec  7 19:42:18 2026 -->
+<!-- CreationDate: Mon Dec 14 17:54:46 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -493,10 +493,10 @@ is used, the configuration block will be applied to all
 conserver hosts. When the configuration is reread, changes
 to <b>daemonmode</b>, <b>primaryport</b>,
 <b>secondaryport</b>, <b>setproctitle</b>,
-<b>sslcacertificatefile</b>, <b>sslcredentials</b>, and
-<b>sslreqclientcert</b> only log a warning: they take effect
-when the server is restarted. The other options take effect
-right away. <b><br>
+<b>socketmode</b>, <b>sslcacertificatefile</b>,
+<b>sslcredentials</b>, and <b>sslreqclientcert</b> only log
+a warning: they take effect when the server is restarted.
+The other options take effect right away. <b><br>
 autocomplete
 yes</b>|<b>true</b>|<b>on</b>|<b>no</b>|<b>false</b>|<b>off</b></p>
 
@@ -600,6 +600,21 @@ title shows master/group functionality as well as the port
 number the process is listening on and how many consoles it
 is managing. The operating system must support the
 <b>setproctitle</b>() call.</p>
+
+<p style="margin-left:15%;"><b>socketmode</b>
+<i>mode</i></p>
+
+<p style="margin-left:24%;">Set the permissions of the Unix
+domain sockets clients connect to, as an octal number from 1
+to 777 (for example, &lsquo;&lsquo;660&rsquo;&rsquo; to only
+allow the server&rsquo;s user and group). Clients need write
+permission to connect, on most systems. This only applies
+when conserver was built with <b>--with-uds</b>; otherwise
+it is ignored, with an error message. By default, the
+permissions depend on the server&rsquo;s umask or, if it was
+built with <b>--with-trust-uds-cred</b>, are 666.
+Permissions only control who can connect: clients are still
+authenticated as usual.</p>
 
 <p style="margin-left:15%;"><b>sslcredentials</b>
 <i>filename</i></p>
