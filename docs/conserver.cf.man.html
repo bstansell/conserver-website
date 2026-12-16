@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.24.1 -->
-<!-- CreationDate: Mon Dec 14 18:06:40 2026 -->
+<!-- CreationDate: Tue Dec 15 19:49:31 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -18,7 +18,7 @@
 </head>
 <body>
 
-<h1 align="center">CONSERVER.CF</h1><p align="center">conserver-8.4.1 &ndash; 2026/12/14</p>
+<h1 align="center">CONSERVER.CF</h1><p align="center">conserver-8.4.2 &ndash; 2026/12/15</p>
 
 <a href="#NAME">NAME</a><br>
 <a href="#DESCRIPTION">DESCRIPTION</a><br>
@@ -854,9 +854,11 @@ Conserver will run the command by invoking
 (&lsquo;&lsquo;<b>&quot;&quot;</b>&rsquo;&rsquo;) is used or
 no <b>exec</b> keyword is specified, conserver runs
 root&rsquo;s shell (from the password database, or /bin/sh
-if it has none) as an interactive login shell. Only consoles
-of type &lsquo;&lsquo;exec&rsquo;&rsquo; will use this
-value.</p>
+if it has none) as an interactive login shell, named as
+<b>login</b>(1) names it: &lsquo;&lsquo;-&rsquo;&rsquo; and
+the shell&rsquo;s file name, such as
+&lsquo;&lsquo;-bash&rsquo;&rsquo;. Only consoles of type
+&lsquo;&lsquo;exec&rsquo;&rsquo; will use this value.</p>
 
 <p style="margin-left:15%;"><b>execrunas</b>
 [<i>user</i>][:<i>group</i>]|<b>&quot;&quot;</b></p>
