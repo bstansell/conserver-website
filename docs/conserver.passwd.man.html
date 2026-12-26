@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.24.1 -->
-<!-- CreationDate: Tue Dec 15 19:49:31 2026 -->
+<!-- CreationDate: Sat Dec 26 11:48:27 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -18,7 +18,7 @@
 </head>
 <body>
 
-<h1 align="center">CONSERVER.PASSWD</h1><p align="center">conserver-8.4.2 &ndash; 2026/12/15</p>
+<h1 align="center">CONSERVER.PASSWD</h1><p align="center">conserver-8.4.3 &ndash; 2026/12/26</p>
 
 <a href="#NAME">NAME</a><br>
 <a href="#SYNOPSIS">SYNOPSIS</a><br>
@@ -70,6 +70,11 @@ database, or PAM, as if the file held the single line
 user with a login on the conserver host can connect with
 their login password. Create the file, even an empty one, to
 prevent that.</p>
+
+<p style="margin-left:6%; margin-top: 1em">When it starts,
+and when it rereads its configuration, <b>conserver</b> logs
+a warning if all users on its host can change the file, or
+if they can read it and it has encrypted passwords.</p>
 
 <p style="margin-left:6%; margin-top: 1em">Clients
 connecting from <b>trusted</b> hosts (see

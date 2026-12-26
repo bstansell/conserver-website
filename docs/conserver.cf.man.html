@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.24.1 -->
-<!-- CreationDate: Tue Dec 15 19:49:31 2026 -->
+<!-- CreationDate: Sat Dec 26 11:48:27 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -18,7 +18,7 @@
 </head>
 <body>
 
-<h1 align="center">CONSERVER.CF</h1><p align="center">conserver-8.4.2 &ndash; 2026/12/15</p>
+<h1 align="center">CONSERVER.CF</h1><p align="center">conserver-8.4.3 &ndash; 2026/12/26</p>
 
 <a href="#NAME">NAME</a><br>
 <a href="#DESCRIPTION">DESCRIPTION</a><br>
@@ -96,6 +96,14 @@ type exec; # exec-style console <br>
 rw *; # allow any username <br>
 }</p>
 
+<p style="margin-left:6%; margin-top: 1em">When it starts,
+and when it rereads its configuration, <b>conserver</b> logs
+a warning if all users on its host can change this file or
+one that it includes, or can read one that has IPMI
+passwords or keys in it. It does the same for each
+<b>passwordfile</b> and for the <b>sslcredentials</b> file,
+which holds a private key.</p>
+
 <h2>PARSER
 <a name="PARSER"></a>
 </h2>
@@ -171,9 +179,20 @@ form:</p>
 
 <p style="margin-left:6%; margin-top: 1em">Any whitespace
 around <i>filename</i> is ignored, but whitespace embedded
-inside is preserved. Everything in <i>filename</i> is taken
-literally, so none of the normal parser quoting applies. Any
-comment that begins with
+inside is preserved. None of the normal parser quoting
+applies to <i>filename</i>, but it can have the shell
+wildcards &lsquo;<b>*</b>&rsquo;, &lsquo;<b>?</b>&rsquo; and
+&lsquo;<b>[</b>...<b>]</b>&rsquo;, such as <b>#include
+/etc/conserver.d/*.cf</b>, to include every file that
+matches, sorted by name. As in the shell,
+&lsquo;<b>*</b>&rsquo; doesn&rsquo;t match names that start
+with a dot. It&rsquo;s not an error if no files match (the
+<b>-v</b> command-line flag shows a message). A file whose
+name is exactly <i>filename</i> is used instead of any that
+match. Each file is read as if its text were in place of the
+&lsquo;&lsquo;#include&rsquo;&rsquo; line, so a block or
+value that isn&rsquo;t finished at the end of one file
+continues in the next. Any comment that begins with
 &lsquo;&lsquo;#include&rsquo;&rsquo; followed by whitespace
 is an include statement, even if it doesn&rsquo;t start the
 line (but not in the middle of a value), so put it on a line
@@ -1674,7 +1693,7 @@ no tasks will be available.</p>
 <p style="margin-left:15%;"><b>tcpkeepalive</b>
 <i>number</i>[<b>s</b>|<b>m</b>|<b>h</b>]</p>
 
-<p style="margin-left:24%;">conserver always turns on TCP
+<p style="margin-left:24%;">Conserver always turns on TCP
 keepalive (via SO_KEEPALIVE) for network consoles; this sets
 how quickly it notices a dead connection. Once the
 connection has been idle for <i>number</i> seconds, probes

@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.24.1 -->
-<!-- CreationDate: Tue Dec 15 19:49:31 2026 -->
+<!-- CreationDate: Sat Dec 26 11:48:26 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -18,7 +18,7 @@
 </head>
 <body>
 
-<h1 align="center">CONSOLE</h1><p align="center">conserver-8.4.2 &ndash; 2026/12/15</p>
+<h1 align="center">CONSOLE</h1><p align="center">conserver-8.4.3 &ndash; 2026/12/26</p>
 
 <a href="#NAME">NAME</a><br>
 <a href="#SYNOPSIS">SYNOPSIS</a><br>
@@ -1411,7 +1411,9 @@ do this)</p></td></tr>
 <td width="77%">
 
 
-<p style="margin-top: 1em">down the current console</p></td></tr>
+<p style="margin-top: 1em">close the current console and
+its log file, marking it down (<b>o</b> brings it back
+up)</p> </td></tr>
 <tr valign="top" align="left">
 <td width="6%"></td>
 <td width="14%">
@@ -1538,7 +1540,8 @@ day&quot;</p> </td></tr>
 
 
 <p style="margin-top: 1em">close (if open) and reopen the
-line (to clear errors (silo overflows)) and the log file</p></td></tr>
+current console and its log file, bringing it up (undoes
+<b>d</b>, and clears errors such as silo overflows)</p></td></tr>
 <tr valign="top" align="left">
 <td width="6%"></td>
 <td width="14%">

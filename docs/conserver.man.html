@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.24.1 -->
-<!-- CreationDate: Tue Dec 15 19:49:31 2026 -->
+<!-- CreationDate: Sat Dec 26 11:48:26 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -18,7 +18,7 @@
 </head>
 <body>
 
-<h1 align="center">CONSERVER</h1><p align="center">conserver-8.4.2 &ndash; 2026/12/15</p>
+<h1 align="center">CONSERVER</h1><p align="center">conserver-8.4.3 &ndash; 2026/12/26</p>
 
 <a href="#NAME">NAME</a><br>
 <a href="#SYNOPSIS">SYNOPSIS</a><br>
@@ -133,8 +133,29 @@ processes all escape sequences.</p>
 
 <p style="margin-left:6%; margin-top: 1em">The
 <b>conserver</b> parent process will automatically respawn
-any child process that dies. The following signals are
-propagated by the parent process to its children. <br>
+any child process that dies.</p>
+
+<p style="margin-left:6%; margin-top: 1em">Each process can
+have at most FD_SETSIZE files open (1024 on most systems),
+counting its client connections, consoles and logfiles. It
+keeps 16 of them free for its own use (or a quarter, if the
+limit is under 64) by leaving new clients waiting when there
+are no others. If the limit on open files
+(&lsquo;&lsquo;ulimit -n&rsquo;&rsquo;) is higher when
+<b>conserver</b> starts, it lowers its own to that, but
+commands it runs, such as those of consoles and tasks, get
+the original limit.</p>
+
+<p style="margin-left:6%; margin-top: 1em">Clients that
+haven&rsquo;t logged in 120 seconds after they connect are
+dropped. There&rsquo;s no limit after that, but TCP
+keepalives, with the system&rsquo;s times (two hours to the
+first probe on most systems), detect clients whose host went
+away without closing the connection.</p>
+
+<p style="margin-left:6%; margin-top: 1em">The following
+signals are propagated by the parent process to its
+children. <br>
 SIGTERM, SIGINT</p>
 
 <p style="margin-left:19%;">Close all connections and
